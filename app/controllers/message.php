@@ -4,7 +4,20 @@ require_once __DIR__ . '/../../config/security.php';
 require_once __DIR__ . '/../models/message.php';
 require_once __DIR__ . '/../middlewares/auth.php';
 
-$action = get('action') ?? 'conversation';
+$action = get('action') ?? 'list';
+
+
+// 📄 LISTE DES CONVERSATIONS (SANS DOUBLONS)
+if ($action === 'list') {
+
+    $user_id = $_SESSION['user']['id'];
+
+    // Utilise ta fonction correcte
+    $conversations = getConversations($user_id);
+
+    require __DIR__ . '/../views/messages/list.php';
+    exit;
+}
 
 
 // 📄 CONVERSATION
@@ -31,6 +44,7 @@ if ($action === 'conversation') {
     $messages = getConversation($ad_id, $user_id, $receiver_id);
 
     require __DIR__ . '/../views/messages/conversation.php';
+    exit;
 }
 
 
@@ -56,23 +70,3 @@ if ($action === 'send') {
     header("Location: index.php?page=message&action=conversation&ad_id=$ad_id&receiver_id=$receiver");
     exit;
 }
-
-// 📄 LISTE DES CONVERSATIONS
-if ($action === 'list') {
-
-    $user_id = $_SESSION['user']['id'];
-
-    $stmt = $mysqli->prepare(
-        "SELECT DISTINCT ad_id, sender_id, receiver_id
-         FROM messages
-         WHERE sender_id = ? OR receiver_id = ?"
-    );
-
-    $stmt->bind_param("ii", $user_id, $user_id);
-    $stmt->execute();
-
-    $conversations = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-
-    require __DIR__ . '/../views/messages/list.php';
-}
-

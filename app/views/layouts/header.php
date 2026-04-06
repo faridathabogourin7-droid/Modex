@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Modex</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="/Modex/public/assets/css/style.css">
     <script src="/Modex/public/js/search.js"></script>
 
 </head>

@@ -40,6 +40,11 @@ switch ($page) {
         require_once '../app/controllers/logout.php';
         break;
 
+        case 'list':
+    listMessages();
+    break;
+
+    
     default:
         echo "Page introuvable";
         break;
