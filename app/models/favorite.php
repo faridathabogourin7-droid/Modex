@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../../config/database.php';
-
+//JUSTIN
 function addFavorite($user_id, $ad_id) {
     global $mysqli;
 
@@ -11,7 +11,7 @@ function addFavorite($user_id, $ad_id) {
 
     return $stmt->bind_param("ii", $user_id, $ad_id) && $stmt->execute();
 }
-
+//JUSTIN
 function getFavoritesByUser($user_id) {
     global $mysqli;
 
@@ -26,7 +26,7 @@ function getFavoritesByUser($user_id) {
 
     return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 }
-
+//JUSTIN
 function isFavorite($user_id, $ad_id) {
     global $mysqli;
 
@@ -42,7 +42,7 @@ function isFavorite($user_id, $ad_id) {
 
 
 
-
+//JUSTIN
 function removeFavorite($user_id, $ad_id) {
     global $mysqli;
 

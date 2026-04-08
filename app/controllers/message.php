@@ -7,7 +7,7 @@ require_once __DIR__ . '/../middlewares/auth.php';
 $action = get('action') ?? 'list';
 
 
-// 📄 LISTE DES CONVERSATIONS (SANS DOUBLONS)
+// 📄 LISTE DES CONVERSATIONS (SANS DOUBLONS) FARIDATH
 if ($action === 'list') {
 
     $user_id = $_SESSION['user']['id'];
@@ -20,7 +20,7 @@ if ($action === 'list') {
 }
 
 
-// 📄 CONVERSATION
+// 📄 CONVERSATION FARIDATH
 if ($action === 'conversation') {
 
     $user_id = $_SESSION['user']['id'];
@@ -48,7 +48,7 @@ if ($action === 'conversation') {
 }
 
 
-// ✉️ SEND MESSAGE
+// ✉️ SEND MESSAGE FARIDATH
 if ($action === 'send') {
 
     $sender = $_SESSION['user']['id'];

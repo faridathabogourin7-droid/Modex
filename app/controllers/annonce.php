@@ -6,7 +6,7 @@ require_once __DIR__ . '/../models/ad.php';
 $action = get('action') ?? 'index';
 
 
-// 📄 LISTE
+// 📄 LISTE JUSTIN
 if ($action === 'index') {
 
     $search = get('search');
@@ -20,7 +20,7 @@ if ($action === 'index') {
         $sql .= " AND (title LIKE '$search' OR description LIKE '$search')";
     }
 
-    // 📌 Tri
+    // 📌 Tri JUSTIN
     if ($sort === "price_asc") {
         $sql .= " ORDER BY price ASC";
     } elseif ($sort === "price_desc") {
@@ -37,7 +37,7 @@ if ($action === 'index') {
 
 
 
-// 🔍 AJAX Search
+// 🔍 AJAX Search FARIDATH
 if ($action === 'ajaxSearch') {
 
     $search = post('search');
@@ -66,7 +66,7 @@ if ($action === 'ajaxSearch') {
 }
 
 
-// ➕ CREATE
+// ➕ CREATE WALAE
 elseif ($action === 'create') {
 
     require_once __DIR__ . '/../middlewares/auth.php';
@@ -105,7 +105,7 @@ elseif ($action === 'create') {
 }
 
 
-// ✏️ EDIT
+// ✏️ EDIT WALAE
 elseif ($action === 'edit') {
 
     require_once __DIR__ . '/../middlewares/auth.php';
@@ -152,7 +152,7 @@ elseif ($action === 'edit') {
 }
 
 
-// 🗑️ DELETE
+// 🗑️ DELETE WALAE
 elseif ($action === 'delete') {
 
     require_once __DIR__ . '/../middlewares/auth.php';
@@ -173,7 +173,7 @@ elseif ($action === 'delete') {
 }
 
 
-// 📄 SHOW
+// 📄 SHOW JUSTIN
 elseif ($action === 'show') {
 
     $id = get('id');
@@ -182,7 +182,7 @@ elseif ($action === 'show') {
         die("ID manquant");
     }
 
-    // 🔥 Incrémenter la vue AVANT de récupérer l’annonce
+    // 🔥 Incrémenter la vue AVANT de récupérer l’annonce JUSTIN
     incrementView($id);
 
     $annonce = getAdById($id);

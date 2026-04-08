@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Modex</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="/Modex/public/assets/css/style.css">
     <script src="/Modex/public/js/search.js"></script>
 

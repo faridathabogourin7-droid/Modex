@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../../config/database.php';
-
+// TOUS POUR FARIDATH
 function sendMessage($ad_id, $sender_id, $receiver_id, $content) {
     global $mysqli;
 

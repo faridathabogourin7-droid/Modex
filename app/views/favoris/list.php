@@ -1,5 +1,6 @@
-<?php require __DIR__ . '/../layouts/header.php'; ?>
+<!-- TOUS POUR JUSTIN-->
 
+<?php require __DIR__ . '/../layouts/header.php'; ?><!-- TOUS POUR JUSTIN-->
 <h2>Mes favoris</h2>
 
 <?php if (isset($_GET['removed']) && $_GET['removed'] == 1): ?>

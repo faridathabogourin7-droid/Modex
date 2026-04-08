@@ -1,6 +1,7 @@
+
 <?php
 require_once __DIR__ . '/../../config/database.php';
-
+//JUSTIN
 function getAllAds() {
     global $mysqli;
 
@@ -8,7 +9,7 @@ function getAllAds() {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
-
+// WALAE
 function createAd($title, $description, $price, $user_id) {
     global $mysqli;
 
@@ -19,7 +20,7 @@ function createAd($title, $description, $price, $user_id) {
 
     return $stmt->bind_param("ssdi", $title, $description, $price, $user_id) && $stmt->execute();
 }
-
+//JUSTIN
 function getAdsByUser($user_id) {
     global $mysqli;
 
@@ -35,7 +36,7 @@ function getAdsByUser($user_id) {
 
 
 
-
+//FARIDATH
 function searchAds($search, $sort) {
     global $mysqli;
 
@@ -55,7 +56,7 @@ function searchAds($search, $sort) {
     return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 }
 
-
+//JUSTIN
 function getAdById($id) {
     global $mysqli;
 
@@ -65,7 +66,7 @@ function getAdById($id) {
 
     return $stmt->get_result()->fetch_assoc();
 }
-
+//JUSTIN
 function incrementView($id) {
     global $mysqli;
     $stmt = $mysqli->prepare("UPDATE ads SET views = views + 1 WHERE id = ?");

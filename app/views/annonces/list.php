@@ -1,3 +1,5 @@
+<!-- TOUS POUR JUSTIN-->
+
 <?php require __DIR__ . '/../layouts/header.php'; ?>
 
 <?php if (!isset($annonces) || empty($annonces)): ?>
@@ -50,10 +52,7 @@
         ✏️ Modifier
     </a>
 
-    <a href="/Modex/public/index.php?page=annonce&action=delete&id=<?= $a['id'] ?>" 
-       onclick="return confirm('Supprimer cette annonce ?')">
-        🗑️ Supprimer
-    </a>
+   
 
 <?php endif; ?>
 

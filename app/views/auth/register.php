@@ -1,3 +1,6 @@
+<!-- TOUS POUR NORA-->
+
+
 <?php require __DIR__ . '/../layouts/header.php'; ?>
 
 <h2>Inscription</h2>

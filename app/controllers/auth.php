@@ -6,7 +6,7 @@ require_once __DIR__ . '/../models/user.php';
 
 $action = get('action');
 
-// 📝 REGISTER
+// 📝 REGISTER NORA
 if ($action === 'register') {
 
     $errors = [];
@@ -45,7 +45,7 @@ if ($action === 'register') {
 
 
 
-// 🔐 LOGIN
+// 🔐 LOGIN NORA
 if ($action === 'login') {
 
     $errors = [];

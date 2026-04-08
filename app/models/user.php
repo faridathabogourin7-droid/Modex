@@ -1,3 +1,5 @@
+<!-- TOUS POUR NORA-->
+
 <?php
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../config/security.php';
@@ -14,7 +16,7 @@ if ($action === 'index') {
     require __DIR__ . '/../views/annonces/list.php';
 }
 
-//creation d'utilisateur
+//creation d'utilisateur  
 function createUser($name, $email, $password) {
     global $mysqli;
 
@@ -28,7 +30,7 @@ function createUser($name, $email, $password) {
     return $stmt->bind_param("sss", $name, $email, $hashed) && $stmt->execute();
 }
 
-// PRIVÉ
+// PRIVÉ N
 if ($action === 'create') {
 
     require_once __DIR__ . '/../middlewares/auth.php';
