@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <title>Modex</title>
     <link rel="stylesheet" href="assets/css/style.css">
-<<<<<<< HEAD
     
 </head>
 <body style="margin:0; background-color:#f4f6f7; font-family: sans-serif;">
@@ -22,23 +21,3 @@
     </nav>
 </header>
 <div class="container" style="padding:20px; min-height:80vh;">
-=======
-    <script src="/Modex/public/js/search.js"></script>
-
-</head>
-<body>
-
-<header class="navbar">
-    <h1>Modex</h1>
-
-    <nav>
-        <a href="index.php?page=annonce">Accueil</a>
-        <a href="index.php?page=favori">Favoris</a>
-        <a href="index.php?page=annonce&action=create">Vendre</a>
-<a href="index.php?page=message&action=list">Messages</a>
-        <a href="index.php?page=logout">Logout</a>
-    </nav>
-</header>
-
-<div class="container">
->>>>>>> 67482e84a96a055b6073c78b4237e2450d8c116b

@@ -1,6 +1,5 @@
 <?php
 
-<<<<<<< HEAD
 error_reporting(E_ALL);
 
 ini_set('display_errors', 1);
@@ -95,49 +94,3 @@ echo '</div>';
 // 5. Affichage du Footer - APPARAÎT UNE SEULE FOIS
 
 require_once __DIR__ . '/../app/views/layouts/footer.php';
-=======
-// 🔐 Sécurité session
-ini_set('session.cookie_httponly', 1);
-ini_set('session.use_only_cookies', 1);
-
-require_once '../config/session.php';
-require_once '../config/security.php';
-
-// 📌 Récupération paramètres sécurisés
-$page = get('page') ?? 'annonce';
-$action = get('action') ?? 'index';
-
-
-$allowed_pages = ['auth', 'annonce', 'favori', 'message', 'logout'];
-
-if (!in_array($page, $allowed_pages)) {
-    die("Accès interdit");
-}
-// 🔥 ROUTING
-switch ($page) {
-
-    case 'auth':
-        require_once '../app/controllers/auth.php';
-        break;
-
-    case 'annonce':
-        require_once '../app/controllers/annonce.php';
-        break;
-
-    case 'favori':
-        require_once '../app/controllers/favori.php';
-        break;
-
-    case 'message':
-        require_once '../app/controllers/message.php';
-        break;
-
-    case 'logout':
-        require_once '../app/controllers/logout.php';
-        break;
-
-    default:
-        echo "Page introuvable";
-        break;
-}
->>>>>>> 67482e84a96a055b6073c78b4237e2450d8c116b

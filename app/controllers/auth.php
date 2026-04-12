@@ -95,8 +95,4 @@ if ($action === 'login') {
     }
 
     require __DIR__ . '/../views/auth/login.php';
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 67482e84a96a055b6073c78b4237e2450d8c116b

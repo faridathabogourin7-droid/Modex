@@ -1,5 +1,4 @@
 <?php
-<<<<<<< HEAD
 
 // Ajoute un favori
 function addFavorite($user_id, $ad_id) {
@@ -38,58 +37,4 @@ function getFavoritesByUser($user_id) {
     $stmt->bind_param("i", $user_id);
     $stmt->execute();
     return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-=======
-require_once __DIR__ . '/../../config/database.php';
-
-function addFavorite($user_id, $ad_id) {
-    global $mysqli;
-
-    $stmt = $mysqli->prepare(
-        "INSERT IGNORE INTO favorites (user_id, ad_id)
-         VALUES (?, ?)"
-    );
-
-    return $stmt->bind_param("ii", $user_id, $ad_id) && $stmt->execute();
-}
-
-function getFavoritesByUser($user_id) {
-    global $mysqli;
-
-    $stmt = $mysqli->prepare(
-        "SELECT ads.* FROM ads
-         JOIN favorites ON ads.id = favorites.ad_id
-         WHERE favorites.user_id = ?"
-    );
-
-    $stmt->bind_param("i", $user_id);
-    $stmt->execute();
-
-    return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-}
-
-function isFavorite($user_id, $ad_id) {
-    global $mysqli;
-
-    $stmt = $mysqli->prepare(
-        "SELECT id FROM favorites WHERE user_id = ? AND ad_id = ?"
-    );
-
-    $stmt->bind_param("ii", $user_id, $ad_id);
-    $stmt->execute();
-
-    return $stmt->get_result()->num_rows > 0;
-}
-
-
-
-
-function removeFavorite($user_id, $ad_id) {
-    global $mysqli;
-
-    $stmt = $mysqli->prepare(
-        "DELETE FROM favorites WHERE user_id=? AND ad_id=?"
-    );
-
-    return $stmt->bind_param("ii", $user_id, $ad_id) && $stmt->execute();
->>>>>>> 67482e84a96a055b6073c78b4237e2450d8c116b
 }
