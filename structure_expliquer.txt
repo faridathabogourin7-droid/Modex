@@ -1,0 +1,146 @@
+===========================================================
+STRUCTURE DU PROJET — EXPLICATION DE CHAQUE DOSSIER & FICHIER
+===========================================================
+
+Ce document décrit le rôle de chaque dossier et fichier du projet.
+Structure analysée depuis structure.txt.
+
+-----------------------------------------------------------
+RACINE DU PROJET
+-----------------------------------------------------------
+
+modex (1).sql
+    → Export SQL de la base de données (structure + données).
+
+structure.txt
+    → Fichier généré listant l’arborescence du projet.
+
+-----------------------------------------------------------
+/app
+-----------------------------------------------------------
+Contient toute la logique métier du projet (MVC).
+
+/app/controllers
+    → Les contrôleurs reçoivent les actions de l’utilisateur,
+      appellent les modèles, et chargent les vues.
+
+    annonce.php
+        → Gère les annonces : liste, recherche, tri, création,
+          édition, suppression, affichage.
+
+    auth.php
+        → Gère l’inscription, la connexion, la validation des champs.
+
+    favori.php
+        → Gère l’ajout, la suppression et l’affichage des favoris.
+
+    logout.php
+        → Déconnecte l’utilisateur et détruit la session.
+
+    message.php
+        → Gère les conversations et l’envoi de messages entre utilisateurs.
+
+/app/middlewares
+    auth.php
+        → Vérifie si l’utilisateur est connecté avant d’accéder
+          à certaines pages (sécurisation).
+
+/app/models
+    → Contient les fonctions qui interagissent avec la base de données.
+
+    ad.php
+        → CRUD des annonces + fonctions utilitaires (incrementView, etc.).
+
+    favorite.php
+        → Fonctions pour ajouter, retirer et récupérer les favoris.
+
+    message.php
+        → Fonctions pour envoyer et récupérer les messages.
+
+    user.php
+        → Fonctions liées aux utilisateurs (création, récupération, login).
+
+/app/views
+    → Contient toutes les pages affichées à l’utilisateur.
+
+/app/views/annonces
+    create.php
+        → Formulaire de création d’annonce.
+    edit.php
+        → Formulaire d’édition d’annonce.
+    list.php
+        → Page listant toutes les annonces.
+    show.php
+        → Page détaillée d’une annonce.
+
+    /app/views/annonces/partials
+        list_items.php
+            → Template utilisé pour afficher les annonces (utile pour AJAX).
+
+/app/views/auth
+    login.php
+        → Page de connexion.
+    register.php
+        → Page d’inscription.
+
+/app/views/favoris
+    list.php
+        → Page affichant les annonces favorites de l’utilisateur.
+
+/app/views/layouts
+    header.php
+        → En-tête du site (menu, CSS, scripts).
+    footer.php
+        → Pied de page.
+
+/app/views/messages
+    conversation.php
+        → Page d’une conversation entre deux utilisateurs.
+    list.php
+        → Liste des conversations.
+
+-----------------------------------------------------------
+/config
+-----------------------------------------------------------
+Contient les fichiers de configuration du projet.
+
+database.php
+    → Connexion à la base de données (mysqli).
+
+security.php
+    → Fonctions de sécurité (ex: get(), post(), nettoyage des inputs).
+
+session.php
+    → Démarrage et gestion de la session utilisateur.
+
+-----------------------------------------------------------
+/public
+-----------------------------------------------------------
+Dossier public accessible depuis le navigateur.
+
+index.php
+    → Point d’entrée du site (router).
+      Analyse ?page=...&action=... et appelle le bon contrôleur.
+
+/public/assets/css
+    style (3).css
+        → Feuille de style principale du site.
+
+/public/assets/images
+    logo.png
+        → Logo du site.
+
+/public/assets/js
+    search.js
+        → Script AJAX pour la recherche dynamique.
+
+/public/uploads
+    → Contient les images uploadées par les utilisateurs.
+    log2.png
+    R2.png
+    stage.png
+    TEST.png
+
+===========================================================
+FIN DU DOCUMENT
+===========================================================

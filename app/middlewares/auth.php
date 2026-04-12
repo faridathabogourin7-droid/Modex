@@ -1,4 +1,5 @@
 <?php
+<<<<<<< HEAD
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../models/user.php'; // On suppose que vos fonctions user sont ici
@@ -65,6 +66,11 @@ if ($action === 'login') {
 // --- ACTION : DECONNEXION ---
 if ($action === 'logout') {
     session_destroy();
+=======
+require_once __DIR__ . '/../../config/session.php';
+
+if (!isset($_SESSION['user'])) {
+>>>>>>> 67482e84a96a055b6073c78b4237e2450d8c116b
     header("Location: index.php?page=auth&action=login");
     exit;
 }

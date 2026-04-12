@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php if (empty($annonces)): ?>
 
     <p style="grid-column: 1 / -1;">Aucune annonce trouvée.</p>
@@ -43,3 +44,15 @@
     <?php endforeach; ?>
 
 <?php endif; ?>
+=======
+<?php foreach ($annonces as $a): ?>
+    <div class="card">
+        <h3><?= htmlspecialchars($a['title']) ?></h3>
+        <p><?= htmlspecialchars($a['price']) ?> €</p>
+
+        <img src="/Boss/public/uploads/<?= htmlspecialchars($a['image_path']) ?>" width="200">
+
+        <a href="index.php?page=annonce&action=show&id=<?= $a['id'] ?>">Voir</a>
+    </div>
+<?php endforeach; ?>
+>>>>>>> 67482e84a96a055b6073c78b4237e2450d8c116b

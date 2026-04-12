@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div style="display:flex; justify-content:center; padding:40px 20px;">
     <div style="background:white; padding:30px; border-radius:15px;
      box-shadow:0 4px 15px rgba(0,0,0,0.1); width:100%; max-width:500px;">
@@ -31,3 +32,17 @@
 
     </div>
 </div>
+=======
+<?php require __DIR__ . '/../layouts/header.php'; ?>
+
+<form action="/Modex/public/index.php?page=annonce&action=edit&id=<?= $annonce['id'] ?>" method="POST" enctype="multipart/form-data">
+    <input type="text" name="title" value="<?= htmlspecialchars($annonce['title']) ?>">
+    <textarea name="description"><?= htmlspecialchars($annonce['description']) ?></textarea>
+    <input type="number" name="price" value="<?= $annonce['price'] ?>">
+<input type="file" name="image">
+     <img src="uploads/<?= htmlspecialchars($annonce['image_path']) ?>" alt="Image actuelle" width="150">
+     <p>Laisser vide pour conserver l'image actuelle</p>
+   
+    <button type="submit">Enregistrer</button>
+</form>
+>>>>>>> 67482e84a96a055b6073c78b4237e2450d8c116b
