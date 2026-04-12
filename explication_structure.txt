@@ -1,0 +1,76 @@
+Structure du dossier pour le volume OS
+Numéro de série : 0865-38F9
+
+C:.
+│   ma_structure.txt        → Fichier texte quelconque
+│   modex (1).sql           → Script SQL (structure ou données de la base)
+│
++---app                     → Cœur de l'application (architecture MVC)
+│   |
+│   +---controllers         → Logique métier, actions déclenchées par l’utilisateur
+│   │       annonce.php     → Gestion des annonces (CRUD)
+│   │       auth.php        → Connexion / inscription
+│   │       favori.php      → Gestion des favoris
+│   │       logout.php      → Déconnexion
+│   │       message.php     → Gestion des messages privés
+│   |
+│   +---middlewares         → Filtres exécutés avant les contrôleurs
+│   │       auth.php        → Vérifie si l’utilisateur est connecté
+│   |
+│   +---models              → Interaction avec la base de données
+│   │       ad.php          → Modèle des annonces
+│   │       favorite.php    → Modèle des favoris
+│   │       message.php     → Modèle des messages
+│   │       user.php        → Modèle des utilisateurs
+│   |
+│   +---views               → Pages affichées à l’utilisateur (HTML/PHP)
+│       |
+│       +---annonces        → Pages liées aux annonces
+│       │   create.php      → Formulaire de création
+│       │   edit.php        → Formulaire d’édition
+│       │   list.php        → Liste des annonces
+│       │   show.php        → Détails d’une annonce
+│       │
+│       │   +---partials    → Morceaux de vues réutilisables
+│       │       list_items.php → Affichage des éléments d’annonce
+│       |
+│       +---auth            → Pages d’authentification
+│       │   login.php       → Page de connexion
+│       │   register.php    → Page d’inscription
+│       |
+│       +---favoris         → Pages des favoris
+│       │   list.php        → Liste des favoris
+│       |
+│       +---layouts         → Structure commune du site
+│       │   header.php      → En-tête du site
+│       │   footer.php      → Pied de page
+│       |
+│       +---messages        → Pages de messagerie
+│           conversation.php → Vue d’une conversation
+│           list.php         → Liste des conversations
+│
++---config                  → Paramètres globaux de l’application
+│       database.php        → Connexion à la base de données
+│       security.php        → Paramètres de sécurité
+│       session.php         → Gestion des sessions
+│
++---public                  → Dossier public (accessible par le navigateur)
+│   │   index.php           → Point d’entrée du site
+│   |
+│   +---assets              → Ressources front-end
+│   │   +---css
+│   │   │       style.css   → Styles du site
+│   │   |
+│   │   +---images
+│   │   │       logo.png    → Logo du site
+│   │   |
+│   │   +---js
+│   │           search.js   → Script de recherche
+│   |
+│   +---uploads             → Fichiers envoyés par les utilisateurs
+│           1775676569_logo.png
+│           1775680465_logo.png
+│           log2.png
+│           R2.png
+│           stage.png
+│           TEST.png

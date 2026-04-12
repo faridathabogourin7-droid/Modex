@@ -1,0 +1,172 @@
+/* --- VARIABLES OFFICIELLES MODEX (Black, White & Orange) --- */
+:root {
+    --primary-orange: #ff6e14; /* Orange vif type Leboncoin */
+    --primary-hover: #e65a00;
+    --dark-bg: #1a1a1a;
+    --light-bg: #f4f6f7;
+    --white: #ffffff;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-radius: 12px;
+}
+
+/* --- RESET & BASE --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- HEADER STYLE LEBONCOIN --- */
+header.navbar {
+    background: var(--dark-bg);
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: var(--white);
+}
+
+header.navbar h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: var(--primary-orange);
+}
+
+nav a.logout {
+    color: var(--primary-orange);
+}
+
+/* --- LE FORMULAIRE DE CONNEXION (Style Expert) --- */
+.auth-wrapper {
+    min-height: calc(100vh - 70px); /* Hauteur moins navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--light-bg);
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Le Logo au centre (comme sur ton image) */
+.auth-logo-placeholder {
+    width: 60px;
+    height: 60px;
+    background: var(--dark-bg); /* Ou placeholder de l'image 'M' orange */
+    border-radius: 12px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-orange);
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.auth-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.input-field:focus {
+    border-color: var(--primary-orange);
+    outline: none;
+    background: #fffcf9;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary-orange);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.auth-switch {
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.auth-switch a {
+    color: var(--primary-orange);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* --- FOOTER SIMPLIFIÉ --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--white);
+    border-top: 1px solid #eee;
+    color: var(--text-muted);
+}
